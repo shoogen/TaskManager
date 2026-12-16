@@ -41,6 +41,11 @@ local QUICK = {
         return function(guid)
             return TM_STATUS[guid].info.class == c
         end
+    end,
+    FACTION = function(faction)
+        return function(guid)
+            return TM_STATUS[guid].info.faction == faction
+        end
     end
 }
 
@@ -213,6 +218,9 @@ function addon:CreateMainFrame()
             UIDropDownMenu_AddButton({ text = L["Quick90"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.LEVEL(90, 100), ignore = false }, func = addon.MenuQuick })
             UIDropDownMenu_AddButton({ text = L["Quick80"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.LEVEL(80, 90), ignore = false }, func = addon.MenuQuick })
 
+            UIDropDownMenu_AddButton({ text = L["QuickAlliance"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.FACTION("Alliance"), ignore = false }, func = addon.MenuQuick })
+            UIDropDownMenu_AddButton({ text = L["QuickHorde"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.FACTION("Horde"), ignore = false }, func = addon.MenuQuick })
+
             UIDropDownMenu_AddButton({ text = L["QuickDeathKnight"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.CLASS("DEATHKNIGHT"), ignore = false }, func = addon.MenuQuick })
             UIDropDownMenu_AddButton({ text = L["QuickDemonHunter"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.CLASS("DEMONHUNTER"), ignore = false }, func = addon.MenuQuick })
             UIDropDownMenu_AddButton({ text = L["QuickDruid"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.CLASS("DRUID"), ignore = false }, func = addon.MenuQuick })
@@ -240,6 +248,9 @@ function addon:CreateMainFrame()
 
             UIDropDownMenu_AddButton({ text = L["Quick90"], arg1 = { key = f.quickRemoveButton.key, matcher = QUICK.LEVEL(90, 100), ignore = true }, func = addon.MenuQuick })
             UIDropDownMenu_AddButton({ text = L["Quick80"], arg1 = { key = f.quickRemoveButton.key, matcher = QUICK.LEVEL(80, 90), ignore = true }, func = addon.MenuQuick })
+
+            UIDropDownMenu_AddButton({ text = L["QuickAlliance"], arg1 = { key = f.quickRemoveButton.key, matcher = QUICK.FACTION("Alliance"), ignore = true }, func = addon.MenuQuick })
+            UIDropDownMenu_AddButton({ text = L["QuickHorde"], arg1 = { key = f.quickRemoveButton.key, matcher = QUICK.FACTION("Horde"), ignore = true }, func = addon.MenuQuick })
 
             UIDropDownMenu_AddButton({ text = L["QuickDeathKnight"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.CLASS("DEATHKNIGHT"), ignore = true }, func = addon.MenuQuick })
             UIDropDownMenu_AddButton({ text = L["QuickDemonHunter"], arg1 = { key = f.quickAddButton.key, matcher = QUICK.CLASS("DEMONHUNTER"), ignore = true }, func = addon.MenuQuick })

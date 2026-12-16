@@ -366,11 +366,13 @@ function addon:UpdateCharacter()
 
     local name, realm = UnitFullName("player")
     local _, class = UnitClass("player")
+    local faction = UnitFactionGroup("player")
     local level = UnitLevel("player")
 
     entry.name = name
     entry.realm = realm
     entry.class = class
+    entry.faction = faction
     entry.level = level
 
     -- level is the only thing that should really change
